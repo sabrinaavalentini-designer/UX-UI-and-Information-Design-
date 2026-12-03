@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ciao, sono Sabrina</title>
+    <meta
+      name="description"
+      content="Sabrina Valentini, visual designer a Roma. Un lato notturno e uno a colori."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/sabrina.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- ============ NAVBAR ============
+         navbar-expand-md: da tablet in su i link sono in riga,
+         sotto i 768px diventano un offcanvas laterale.
+         Il tema (dark/light) viene cambiato dallo script in base allo scroll. -->
+    <header class="fixed-top sv-header">
+    <nav class="navbar navbar-expand-md sv-nav" data-bs-theme="dark" id="nav">
+      <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand sv-brand" href="#notte">Sabrina Valentini</a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menu"
+          aria-controls="menu"
+          aria-label="Apri il menu"
+        >
+          <i class="bi bi-list fs-2"></i>
+        </button>
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="menu" aria-labelledby="menuLabel">
+          <div class="offcanvas-header">
+            <h2 class="offcanvas-title sv-mono small" id="menuLabel">Menu</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Chiudi"></button>
+          </div>
+          <div class="offcanvas-body">
+            <ul class="navbar-nav ms-auto gap-md-3 sv-mono">
+              <li class="nav-item"><a class="nav-link" href="#notte">Notte</a></li>
+              <li class="nav-item"><a class="nav-link" href="#giorno">Giorno</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+    </header>
+
+    <main>
+      <!-- ============ SCENA: DAL NERO AL BIANCO ============
+           .scene-track è alta 400vh e .stage resta "sticky" per 100vh:
+           lo scroll fa avanzare la variabile --p (da 0 a 1) che guida
+           l'apertura della finestra bianca e la comparsa dei rettangoli. -->
+      <section class="scene-track" id="scena" aria-label="Ciao, sono Sabrina">
+        <span class="scene-anchor scene-anchor--top" id="notte"></span>
+        <span class="scene-anchor scene-anchor--bottom" id="giorno"></span>
+
+        <div class="stage" id="stage">
+          <!-- Lato notturno -->
+          <div class="layer layer--night" id="layerNight" data-bs-theme="dark">
+            <div class="tags">
+              <button class="tag tag--project" data-project="nox" style="--x: 14%; --y: 22%; --xs: 6%; --ys: 15%; --z: 1.4">
+                <span class="tag__dot"></span>Nox Index
+              </button>
+              <button class="tag tag--project" data-project="notbooks" style="--x: 74%; --y: 17%; --xs: 56%; --ys: 22%; --z: 0.8">
+                <span class="tag__dot"></span>Not Books
+              </button>
+              <button class="tag tag--project" data-project="ex" style="--x: 9%; --y: 73%; --xs: 8%; --ys: 76%; --z: 1.1">
+                <span class="tag__dot"></span>EX – fuori da
+              </button>
+              <button class="tag tag--project" data-project="legge194" style="--x: 77%; --y: 78%; --xs: 52%; --ys: 83%; --z: 1.6">
+                <span class="tag__dot"></span>Legge 194
+              </button>
+
+              <span class="tag tag--kw" style="--x: 31%; --y: 13%; --xs: 40%; --ys: 12%; --z: 0.6">Notte</span>
+              <span class="tag tag--kw is-filled" style="--x: 48%; --y: 24%; --xs: 10%; --ys: 25%; --z: 1.2">Assenza di colore</span>
+              <span class="tag tag--kw" style="--x: 88%; --y: 34%; --xs: 72%; --ys: 30%; --z: 0.9">Semplicità</span>
+              <span class="tag tag--kw is-filled" style="--x: 6%; --y: 46%; --xs: 64%; --ys: 72%; --z: 1.5">Tarocchi</span>
+              <span class="tag tag--kw kw-extra" style="--x: 86%; --y: 58%; --z: 0.7">Simboli</span>
+              <span class="tag tag--kw kw-extra" style="--x: 24%; --y: 86%; --z: 1.3">Silenzio</span>
+              <span class="tag tag--kw" style="--x: 53%; --y: 87%; --xs: 12%; --ys: 87%; --z: 0.5">Bianco e nero</span>
+              <span class="tag tag--kw kw-extra" style="--x: 62%; --y: 70%; --z: 1.1">Intuizione</span>
+              <span class="tag tag--kw kw-extra is-filled" style="--x: 21%; --y: 33%; --z: 0.8">Mistero</span>
+            </div>
+
+            <div class="hero">
+              <p class="hero__eyebrow sv-mono">XVIII — La Luna</p>
+              <h1 class="hero__title">Ciao, sono <span class="accent">Sabrina</span></h1>
+              <p class="hero__lead">
+                C'è un lato di me che vive di notte: ama l'assenza di colore,
+                la semplicità, i simboli e i tarocchi.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lato a colori: rivelato dalla finestra che si apre (clip-path) -->
+          <div class="layer layer--day" id="layerDay" data-bs-theme="light" aria-hidden="true">
+            <div class="day-glow" aria-hidden="true"></div>
+            <div class="tags">
+              <button class="tag tag--project" data-project="rde" style="--x: 12%; --y: 20%; --xs: 6%; --ys: 15%; --t: 0.62; --z: 1.2">
+                <span class="tag__dot"></span>RDE Festival
+              </button>
+              <button class="tag tag--project" data-project="dimora" style="--x: 76%; --y: 24%; --xs: 58%; --ys: 22%; --t: 0.68; --z: 0.9">
+                <span class="tag__dot"></span>Dimora
+              </button>
+              <button class="tag tag--project" data-project="romaepiu" style="--x: 40%; --y: 79%; --xs: 28%; --ys: 80%; --t: 0.74; --z: 1.4">
+                <span class="tag__dot"></span>Roma&amp;Più
+              </button>
+
+              <span class="tag tag--kw c-lime" style="--x: 34%; --y: 12%; --xs: 42%; --ys: 11%; --t: 0.64; --z: 0.6">Sperimentazione</span>
+              <span class="tag tag--kw c-pink" style="--x: 60%; --y: 15%; --xs: 8%; --ys: 26%; --t: 0.66; --z: 1.3">Scoperta</span>
+              <span class="tag tag--kw c-sky" style="--x: 89%; --y: 44%; --xs: 70%; --ys: 31%; --t: 0.7; --z: 0.8">Luce</span>
+              <span class="tag tag--kw c-lilac" style="--x: 5%; --y: 52%; --xs: 62%; --ys: 72%; --t: 0.72; --z: 1.1">Colore</span>
+              <span class="tag tag--kw c-orange kw-extra" style="--x: 9%; --y: 80%; --t: 0.76; --z: 1.5">Apertura</span>
+              <span class="tag tag--kw c-green" style="--x: 70%; --y: 86%; --xs: 8%; --ys: 72%; --t: 0.78; --z: 0.7">Curiosità</span>
+              <span class="tag tag--kw c-yellow kw-extra" style="--x: 84%; --y: 68%; --t: 0.8; --z: 1.2">Gioco</span>
+              <span class="tag tag--kw c-pink kw-extra" style="--x: 22%; --y: 35%; --t: 0.82; --z: 0.9">Confronto</span>
+              <span class="tag tag--kw c-lime kw-extra" style="--x: 61%; --y: 69%; --t: 0.84; --z: 1">Spazi aperti</span>
+            </div>
+
+            <div class="hero">
+              <p class="hero__eyebrow sv-mono">XIX — Il Sole</p>
+              <p class="hero__title" role="presentation">Ciao, sono <span class="accent">Sabrina</span></p>
+              <p class="hero__lead">
+                …e uno che cerca la luce: sperimenta, scopre, si apre al colore
+                e agli altri.
+              </p>
+            </div>
+          </div>
+
+          <!-- Indicatore di avanzamento: componente Progress di Bootstrap -->
+          <div class="stage__footer">
+            <p class="scroll-hint sv-mono mb-2" id="hint">Passa sopra ai rettangoli, poi scorri</p>
+            <div class="d-flex align-items-center gap-2 sv-mono small">
+              <i class="bi bi-moon-stars" aria-hidden="true"></i>
+              <div
+                class="progress flex-grow-1"
+                role="progressbar"
+                aria-label="Dalla notte al giorno"
+                aria-valuenow="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                id="dayProgress"
+              >
+                <div class="progress-bar" style="width: 0%"></div>
+              </div>
+              <i class="bi bi-sun" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+    <!-- Anteprima in hover (solo dispositivi con mouse) -->
+    <div class="peek" id="peek" aria-hidden="true">
+      <div class="peek__imgs"></div>
+      <div class="peek__body">
+        <p class="peek__cat sv-mono"></p>
+        <p class="peek__title"></p>
+        <p class="peek__desc"></p>
+        <p class="peek__cta sv-mono">Clicca per aprire <i class="bi bi-arrow-up-right"></i></p>
+      </div>
+    </div>
+
+    <!-- Modal progetto: a schermo intero su mobile (modal-fullscreen-sm-down) -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <p class="sv-mono small mb-0" id="projectCat"></p>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+          </div>
+          <div class="modal-body">
+            <div id="projectCarousel" class="carousel slide mb-4">
+              <div class="carousel-inner"></div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Precedente</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Successiva</span>
+              </button>
+              <p class="carousel-count sv-mono" id="projectCount"></p>
+              <!-- miniature: Bootstrap le usa come indicatori del carosello -->
+              <div class="carousel-indicators sv-thumbs"></div>
+            </div>
+            <h2 class="modal-title fs-1 fw-medium" id="projectTitle"></h2>
+            <p class="mt-2 mb-2" id="projectDesc"></p>
+            <p class="small text-body-secondary mb-0" id="projectCredit"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ COOKIE (finti, ma simpatici) ============
+         Prototipo: nessun cookie reale viene salvato e il banner
+         ricompare a ogni apertura della pagina. -->
+    <div class="cookie" id="cookie" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieText" hidden>
+      <p class="cookie__title" id="cookieTitle">Sì, anche qui ci sono i cookie 🍪</p>
+      <p class="cookie__text" id="cookieText">
+        Ma sono solo al cioccolato. Questo sito non ti traccia: al massimo ti legge le carte.
+      </p>
+      <div class="cookie__actions">
+        <button type="button" class="btn btn-link cookie__link" data-bs-toggle="modal" data-bs-target="#cookiePrefs">
+          Gestisci le preferenze
+        </button>
+        <button type="button" class="btn cookie__btn" data-cookie="accept">Mangiali tutti</button>
+        <button type="button" class="btn cookie__btn" data-cookie="decline">No grazie, sono a dieta</button>
+      </div>
+    </div>
+
+    <!-- Preferenze cookie: modal con form-switch di Bootstrap -->
+    <div class="modal fade" id="cookiePrefs" tabindex="-1" aria-labelledby="cookiePrefsTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content cookie-prefs">
+          <div class="modal-header">
+            <h2 class="modal-title fs-4 fw-medium" id="cookiePrefsTitle">Preferenze dei cookie</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+          </div>
+          <div class="modal-body">
+            <p class="text-body-secondary small">Scegli con calma. Tanto non cambia niente.</p>
+            <div class="list-group list-group-flush">
+              <label class="list-group-item form-switch d-flex gap-3 px-0">
+                <input class="form-check-input flex-shrink-0 mt-1" type="checkbox" role="switch" checked disabled />
+                <span>
+                  <strong class="d-block">Cookie necessari</strong>
+                  <span class="small text-body-secondary">Senza questi la pagina si offende.</span>
+                </span>
+              </label>
+              <label class="list-group-item form-switch d-flex gap-3 px-0">
+                <input class="form-check-input flex-shrink-0 mt-1" type="checkbox" role="switch" id="prefChoco" checked />
+                <span>
+                  <strong class="d-block">Cookie al cioccolato fondente</strong>
+                  <span class="small text-body-secondary">Scuri, amari quanto basta. Lato notturno.</span>
+                </span>
+              </label>
+              <label class="list-group-item form-switch d-flex gap-3 px-0">
+                <input class="form-check-input flex-shrink-0 mt-1" type="checkbox" role="switch" id="prefFortune" checked />
+                <span>
+                  <strong class="d-block">Cookie della fortuna</strong>
+                  <span class="small text-body-secondary">Dentro c'è un arcano maggiore a sorpresa.</span>
+                </span>
+              </label>
+              <label class="list-group-item form-switch d-flex gap-3 px-0">
+                <input class="form-check-input flex-shrink-0 mt-1" type="checkbox" role="switch" disabled />
+                <span>
+                  <strong class="d-block">Cookie di profilazione</strong>
+                  <span class="small text-body-secondary">Non esistono. L'interruttore è qui solo per fare scena.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-dark w-100" data-cookie="save" data-bs-dismiss="modal">Salva e chiudi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messaggio dopo la scelta: componente Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div class="toast sv-toast" id="cookieToast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-header">
+          <span class="me-auto sv-mono" id="toastTitle"></span>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Chiudi"></button>
+        </div>
+        <div class="toast-body" id="toastBody"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/sabrina.js"></script>
+  </body>
+</html>
